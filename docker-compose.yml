@@ -1,0 +1,75 @@
+﻿version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:8000/api/v1
+        - VITE_BACKEND_URL=http://localhost:8000
+    ports:
+      - "8082:80"  # 80 portuna yÃ¶nlendir (Nginx)
+    volumes:
+      - ./frontend:/app:ro  # Sadece okuma izni
+      - /app/node_modules  # Node modules deÄŸiÅŸmez
+    depends_on:
+      - backend
+    environment:
+      - NODE_ENV=production
+    networks:
+      - live-music-venue-network
+    restart: unless-stopped
+
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./backend:/app:ro  # Sadece okuma izni
+      - uploads_data:/app/static/uploads
+      - logs_data:/app/logs  # Log dosyalarÄ± iÃ§in volume
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=venue_cms_db
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/venue_cms_db
+      - BACKEND_URL=http://localhost:8000
+      - CORS_ORIGINS=http://localhost:3001
+      - DEBUG=False
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - live-music-venue-network
+    restart: unless-stopped
+
+  db:
+    image: postgres:14
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=venue_cms_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - live-music-venue-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d venue_cms_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+networks:
+  live-music-venue-network:
+    driver: bridge
+
+volumes:
+  postgres_data: 
+  uploads_data: 
+  logs_data: # Log dosyalarÄ± iÃ§in volume

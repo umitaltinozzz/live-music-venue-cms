@@ -1,0 +1,345 @@
+﻿/* Scrollbar gizleme iÃ§in Ã¶zel CSS */
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+/* EÄŸimli section efekti */
+.tilted-section {
+  transform: skewY(-4deg);
+  transform-origin: center;
+  will-change: transform;
+  overflow: visible;
+}
+
+/* Section iÃ§indeki iÃ§eriÄŸi dÃ¼zeltmek iÃ§in ters eÄŸim */
+.tilted-content {
+  transform: skewY(4deg);
+  will-change: transform;
+  overflow: visible;
+  position: relative;
+}
+
+/* SanatÃ§Ä± kartlarÄ± container'Ä± */
+.artists-container {
+  --overlap: clamp(20px, 60px - 4px * var(--total-artists), 60px); /* VarsayÄ±lan deÄŸer, JS tarafÄ±ndan override edilebilir */
+  --total-artists: 10; /* VarsayÄ±lan deÄŸer, JS tarafÄ±ndan override edilecek */
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+  overflow-y: visible;
+  overscroll-behavior-x: contain;
+  padding: 40px 24px;
+  min-height: 420px;
+  width: 100%;
+  max-width: 1800px;
+  margin: 0 auto;
+  position: relative;
+  scroll-behavior: smooth; /* YumuÅŸak kaydÄ±rma */
+  -webkit-overflow-scrolling: touch; /* iOS iÃ§in dokunmatik kaydÄ±rma geliÅŸtirmesi */
+  touch-action: pan-x; /* Yatay kaydÄ±rma iÃ§in dokunmatik eylem */
+}
+
+/* SanatÃ§Ä± kartlarÄ± container'Ä±na sonda boÅŸluk ekle */
+.artists-container::after {
+  content: '';
+  flex: 0 0 120px;
+}
+
+/* SanatÃ§Ä± kartlarÄ± iÃ§in Ã¼st Ã¼ste binme */
+.artist-card-wrapper {
+  display: flex;
+  justify-content: center;
+  transition: transform 0.3s ease-out;
+  margin-left: calc(var(--overlap) * -1); /* Negatif margin ile Ã¼st Ã¼ste binme */
+  z-index: 1;
+  flex: 0 0 auto; /* Kartlar shrink olmasÄ±n */
+}
+
+/* Ä°lk kartÄ±n margin'i olmasÄ±n */
+.artist-card-wrapper:first-child {
+  margin-left: 0;
+}
+
+/* Hover durumunda kartÄ± en Ã¼ste taÅŸÄ± */
+.artist-card-wrapper:hover {
+  z-index: 100 !important;
+  transform: translateY(-10px);
+}
+
+/* 3D efekti ve dÃ¶nÃ¼ÅŸÃ¼mler - tÃ¼m kartlara uygulanan temel stil */
+.artist-card {
+  transform: perspective(1200px) rotateY(-15deg);
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  backface-visibility: hidden;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Hover efekti - karÅŸÄ±dan bakÄ±yormuÅŸ gibi rotateY(0deg) kullanÄ±yoruz */
+.artist-card:hover {
+  transform: perspective(1200px) rotateY(0deg) scale(1.1);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+/* SanatÃ§Ä± ismi efekti */
+.artist-name {
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+  will-change: opacity, transform;
+}
+
+.artist-card:hover .artist-name {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Metin gÃ¶lgesi */
+.text-shadow-sm {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Oval bÃ¼yÃ¼me efekti */
+.artist-card.oval-highlight {
+  width: 120px !important;
+  height: 320px !important;
+  border-radius: 24px !important;
+  transition: all 0.25s ease-out;
+  overflow: hidden;
+}
+
+.artist-card.oval-highlight:hover, 
+.artist-card:hover.oval-highlight {
+  width: 180px !important; /* Daha az geniÅŸleme */
+  height: 350px !important; /* Daha az yÃ¼kselme */
+  border-radius: 20px !important;
+}
+
+/* SÄ±ra numaralarÄ±na gÃ¶re farklÄ± aÃ§Ä±lar - daha doÄŸal bir fotoÄŸraf albÃ¼mÃ¼ gÃ¶rÃ¼nÃ¼mÃ¼ iÃ§in */
+.artist-card-wrapper:nth-child(odd) .artist-card {
+  transform: perspective(1200px) rotateY(-15deg);
+}
+
+.artist-card-wrapper:nth-child(even) .artist-card {
+  transform: perspective(1200px) rotateY(-15deg);
+}
+
+/* Ä°lk ve son kartlar iÃ§in Ã¶zel stiller - dÄ±ÅŸa doÄŸru bakan aÃ§Ä±lar */
+.artist-card-wrapper:first-child .artist-card {
+  transform: perspective(1200px) rotateY(-10deg);
+}
+
+.artist-card-wrapper:first-child .artist-card:hover {
+  transform: perspective(1200px) rotateY(0deg) scale(1.05);
+}
+
+.artist-card-wrapper:last-child .artist-card {
+  transform: perspective(1200px) rotateY(-20deg);
+}
+
+.artist-card-wrapper:last-child .artist-card:hover {
+  transform: perspective(1200px) rotateY(0deg) scale(1.05);
+}
+
+/* Her bir kart iÃ§in farklÄ± rotasyon aÃ§Ä±sÄ± - daha doÄŸal bir gÃ¶rÃ¼nÃ¼m iÃ§in */
+.artist-card-wrapper:nth-child(3n) .artist-card {
+  transform: perspective(1200px) rotateY(-13deg);
+}
+
+.artist-card-wrapper:nth-child(3n+1) .artist-card {
+  transform: perspective(1200px) rotateY(-16deg);
+}
+
+.artist-card-wrapper:nth-child(3n+2) .artist-card {
+  transform: perspective(1200px) rotateY(-18deg);
+}
+
+/* Hover durumundaki bÃ¼tÃ¼n kartlar iÃ§in ortak efekt */
+.artist-card-wrapper:nth-child(3n) .artist-card:hover,
+.artist-card-wrapper:nth-child(3n+1) .artist-card:hover,
+.artist-card-wrapper:nth-child(3n+2) .artist-card:hover {
+  transform: perspective(1200px) rotateY(0deg) scale(1.1);
+}
+
+/* Kartlarda gÃ¶rsel performansÄ±nÄ± artÄ±rma */
+.artist-card img {
+  will-change: transform;
+  image-rendering: auto;
+}
+
+/* GÃ¶rsel yÃ¼klemesi iÃ§in animasyon */
+@keyframes placeholderShimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+
+/* Aktif sanatÃ§Ä± kartÄ± iÃ§in Ã¶zel stiller */
+.artist-card-wrapper.active-artist {
+  z-index: 100 !important;
+  transform: translateY(-10px) !important;
+}
+
+.artist-card-wrapper.active-artist .artist-card {
+  box-shadow: 0 0 25px rgba(247, 226, 124, 0.8);
+  transform: perspective(1200px) rotateY(0deg) scale(1.1);
+}
+
+/* Aktif kart hover efekti */
+.artist-card-wrapper.active-artist:hover .artist-card {
+  transform: perspective(1200px) rotateY(0deg) scale(1.15);
+  box-shadow: 0 0 30px rgba(247, 226, 124, 0.9);
+}
+
+/* Mobil iÃ§in Ã¶zel dÃ¼zenlemeler - GeniÅŸ ekran */
+@media (max-width: 1024px) {
+  .artists-container {
+    --overlap: clamp(15px, 40px - 3px * var(--total-artists), 40px);
+    padding: 30px 20px;
+  }
+  
+  .artist-card.oval-highlight:hover, 
+  .artist-card:hover.oval-highlight {
+    width: 150px !important;
+    height: 330px !important;
+  }
+}
+
+/* Tablet iÃ§in Ã¶zel dÃ¼zenlemeler */
+@media (max-width: 768px) {
+  .artists-container {
+    padding: 20px 12px;
+    min-height: 320px;
+    --overlap: clamp(10px, 30px - 2px * var(--total-artists), 30px);
+  }
+  
+  .artist-card-wrapper.active-artist {
+    transform: translateY(-5px) !important;
+  }
+  
+  .artist-card.oval-highlight {
+    width: 100px !important;
+    height: 280px !important;
+    border-radius: 18px !important;
+  }
+  
+  .artist-card.oval-highlight:hover, 
+  .artist-card:hover.oval-highlight {
+    width: 130px !important;
+    height: 300px !important;
+  }
+  
+  /* Navbar Ã¼zerinde daha dÃ¼ÅŸÃ¼k aÃ§Ä± */
+  .tilted-section {
+    transform: skewY(-3deg);
+  }
+
+  .tilted-content {
+    transform: skewY(3deg);
+  }
+}
+
+/* KÃ¼Ã§Ã¼k tablet ve bÃ¼yÃ¼k telefon iÃ§in dÃ¼zenlemeler */
+@media (max-width: 640px) {
+  .artists-container {
+    --overlap: clamp(8px, 25px - 2px * var(--total-artists), 25px);
+    padding: 15px 10px;
+    min-height: 280px;
+  }
+  
+  .artist-card.oval-highlight {
+    width: 85px !important;
+    height: 240px !important;
+    border-radius: 16px !important;
+  }
+  
+  .artist-card.oval-highlight:hover, 
+  .artist-card:hover.oval-highlight {
+    width: 100px !important;
+    height: 260px !important;
+  }
+  
+  /* 3D efektini azalt */
+  .artist-card {
+    transform: perspective(800px) rotateY(-10deg);
+  }
+  
+  .artist-card-wrapper:nth-child(3n) .artist-card,
+  .artist-card-wrapper:nth-child(3n+1) .artist-card,
+  .artist-card-wrapper:nth-child(3n+2) .artist-card {
+    transform: perspective(800px) rotateY(-8deg);
+  }
+}
+
+/* Mobil telefon iÃ§in dÃ¼zenlemeler */
+@media (max-width: 480px) {
+  .artists-container {
+    --overlap: clamp(5px, 20px - 1px * var(--total-artists), 20px);
+    padding: 10px 8px;
+    min-height: 240px;
+  }
+  
+  .artist-card.oval-highlight {
+    width: 70px !important;
+    height: 200px !important;
+    border-radius: 14px !important;
+  }
+  
+  .artist-card.oval-highlight:hover, 
+  .artist-card:hover.oval-highlight {
+    width: 85px !important; 
+    height: 220px !important;
+  }
+  
+  .artist-card-wrapper:hover {
+    transform: translateY(-5px);
+  }
+  
+  /* Dikey isim boyutunu azalt */
+  .artist-card h3 {
+    font-size: 14px;
+    left: 0;
+  }
+  
+  /* Yatay isim panelini kÃ¼Ã§Ã¼lt */
+  .artist-card .absolute.bottom-3 {
+    bottom: 2px;
+  }
+  
+  .artist-card .absolute.bottom-3 span {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+  
+  /* Dokunmatik cihazlar iÃ§in hover yerine active kullan */
+  @media (hover: none) {
+    .artist-card:active {
+      transform: perspective(800px) rotateY(0deg) scale(1.05);
+    }
+    
+    .artist-card-wrapper:active {
+      z-index: 100 !important;
+    }
+  }
+  
+  /* Daha az eÄŸim */
+  .tilted-section {
+    transform: skewY(-2deg);
+  }
+
+  .tilted-content {
+    transform: skewY(2deg);
+  }
+} 

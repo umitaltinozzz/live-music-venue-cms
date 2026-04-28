@@ -1,0 +1,12 @@
+﻿{
+    "build": {
+      "builder": "dockerfile",
+      "dockerfilePath": "Dockerfile",
+      "watchPaths": ["."]
+    },
+    "start": {
+      "command": "serve -s dist -l 3000",
+      "port": 3000
+    }
+  }
+  
