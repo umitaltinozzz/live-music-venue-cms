@@ -42,6 +42,10 @@ Live Music Venue CMS is a full-stack venue website and content management system
 
 The backend exposes a FastAPI REST API with SQLAlchemy models, Alembic migrations, PostgreSQL support, JWT-ready admin flows, and Cloudflare R2/S3-compatible file storage.
 
+## Project Status
+
+Archived portfolio release. The original business closed and the production site was taken offline; this public version excludes private environment values, client data, and uploaded production media.
+
 ## Features
 
 - **Public venue website** - Home, about, events, event detail, artists, and contact pages
